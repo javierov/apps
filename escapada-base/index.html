@@ -17,6 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>/* datos del viaje: viaje.js; con ?ejemplo=vacaciones, el ejemplo de varios días */document.write('<script src="'+(/[?&]ejemplo=vacaciones\b/.test(location.search)?"ejemplo-vacaciones.js":"viaje.js")+'"><\/script>')</script>
 <script>try{var t=localStorage.getItem(PFX+"theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>/* diseño de la app (DISENO en viaje.js): "" = el de siempre, "album" = Álbum de viaje */if(VIAJE.DISENO)document.documentElement.dataset.diseno=VIAJE.DISENO</script>
 <style>
 /* VOICE everyday, app de viaje «Mis Vacaciones», elegante y nocturna
    IDEA una app de viaje real: menú arriba, fotos grandes, todo con filetes finos sobre negro
@@ -500,6 +501,8 @@ button.ft{font:inherit}
 .tel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .tel:last-child{border:0;padding-bottom:0}.tel:first-child{padding-top:0}.tel .tl0{display:block;font-size:15px}.tel small{display:block;color:var(--soft);font-size:13px}
 .tls{display:flex;gap:6px}
+.tel.lg{grid-template-columns:minmax(0,1fr)}.tel.lg .tls{justify-content:flex-start}
+@media (max-width:380px){.leg .lh{grid-template-columns:46px minmax(0,1fr)}.leg .du{grid-column:2}}
 .tel .tl{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:16px;white-space:nowrap;text-decoration:none;color:var(--btnInk);background:var(--btn);border-radius:999px;padding:0 14px;min-height:42px}.tel .tl svg{width:16px;height:16px}
 .tel .tl.wa{background:#25d366;color:#fff;padding:0;width:42px}.tel .tl.wa svg{width:20px;height:20px}
 #s-gastos .dch{margin:14px -20px 0;padding:2px 20px 6px}
@@ -1424,6 +1427,66 @@ body{font-size:17px}
 html,body{touch-action:pan-x pan-y}
 #mapw,#mapw .leaflet-container{touch-action:pan-y}
 </style>
+<style>
+/* ===== DISEÑO «Álbum de viaje» (DISENO:"album" en viaje.js) — papel, polaroids, pase de abordar y timbres, como los brochures ===== */
+@font-face{font-family:AB;src:url(fonts/ab.woff2) format("woff2");font-display:swap}
+@font-face{font-family:DM;src:url(fonts/dm-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url(fonts/dm-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:DM;src:url(fonts/dm-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+html[data-diseno="album"]{--alBand:#16213a;--alAcc:#f08a2c;--alSun:#eaa922;--alSunInk:#16213a;--alEdge:var(--steel)}
+html[data-diseno="album"][data-theme="mar"]{--alBand:#0f2a3f;--alAcc:#f2b33d;--alSun:#0b5ea8;--alSunInk:#ffffff;--alEdge:#0b5ea8}
+html[data-diseno="album"][data-theme="calido"],html[data-diseno="album"][data-theme="sepia"]{--alBand:#3a2418;--alAcc:#f0a35a;--alSun:#c2603b;--alSunInk:#fff}
+html[data-diseno="album"] body{font-family:DM,"Plus Jakarta Sans",system-ui,sans-serif}
+html[data-diseno="album"] .top{background:var(--alBand);border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-diseno="album"] .top button{color:rgb(255 255 255/.62);font-family:DM,sans-serif;letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
+html[data-diseno="album"] .top button .navl{color:rgb(255 255 255/.62)}
+html[data-diseno="album"] .top button[aria-selected="true"]{background:rgb(255 255 255/.1);box-shadow:none;color:#fff}
+html[data-diseno="album"] .top button[aria-selected="true"] .navl{color:var(--alAcc)}
+html[data-diseno="album"] #s-viaje>.bnr,html[data-diseno="album"] #s-viaje>.hh,html[data-diseno="album"] #s-viaje>.carw,html[data-diseno="album"] #s-viaje>.dots{display:none!important}
+html[data-diseno="album"] h2,html[data-diseno="album"] .ptl h1,html[data-diseno="album"] .dtt{font-family:AB,sans-serif;font-weight:400;letter-spacing:0}
+html[data-diseno="album"] .ptl h1{color:var(--ink)}
+html[data-diseno="album"] .box{border-radius:8px;border:1px solid var(--line);background:var(--tile);box-shadow:0 6px 18px rgb(15 30 50/.07)}
+html[data-diseno="album"] .box>.bh{border-radius:7px 7px 0 0}
+html[data-diseno="album"] .hoy{border-left:5px solid var(--alAcc2,var(--alEdge))}
+html[data-diseno="album"] .hoy .hsub{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--alEdge)}
+html[data-diseno="album"] .hoy .hl3{font-family:AB,sans-serif;font-weight:400;font-size:19px;line-height:1.2}
+.alb{display:none}
+html[data-diseno="album"] .alb{display:block}
+.alb-band{position:relative;background:var(--alBand);color:#fff;padding:18px 20px 46px;overflow:hidden}
+.alb-k{margin:0;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgb(255 255 255/.78);padding-right:96px}
+.alb-t{margin:8px 0 0;font:400 clamp(40px,12.5vw,56px)/.98 AB,sans-serif;color:#fff;padding-right:84px}
+.alb-t em{font-style:normal;color:var(--alAcc)}
+.alb-sello{position:absolute;top:14px;right:14px;width:86px;height:86px;border-radius:50%;border:2.5px dashed var(--alAcc);display:grid;place-items:center;transform:rotate(12deg);color:var(--alAcc);text-align:center;font:400 11.5px/1.15 AB,sans-serif;text-transform:uppercase;box-shadow:inset 0 0 0 5px var(--alBand),inset 0 0 0 6.5px var(--alAcc)}
+.alb-polas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:22px -4px 0;align-items:start}
+.alb-pola{border:0;background:#fff;padding:6px 6px 0;margin:0;cursor:pointer;box-shadow:0 8px 18px rgb(0 0 0/.35);transform:rotate(var(--r,0deg));transition:transform .2s}
+.alb-pola:nth-child(1){--r:-6deg;margin-top:10px}.alb-pola:nth-child(2){--r:2deg}.alb-pola:nth-child(3){--r:6deg;margin-top:14px}
+.alb-pola:active{transform:rotate(0) scale(1.04)}
+.alb-pola .ph{position:relative;aspect-ratio:1/1.12;overflow:hidden;background:#d9dee6}
+.alb-pola .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.alb-pola span{display:block;padding:7px 0 8px;font:700 10.5px/1.1 DM,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#1d2330;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alb-pase{position:relative;margin:-30px 16px 0;background:#fff;color:#16213a;border-radius:10px;box-shadow:0 10px 26px rgb(15 30 50/.18);overflow:hidden}
+.alb-pp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:14px 18px 12px}
+.alb-pp b{font:400 clamp(30px,10vw,40px)/1 AB,sans-serif;letter-spacing:.01em}
+.alb-pp small{display:grid;justify-items:center;gap:3px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5b6575;text-align:center}
+.alb-pp small svg{width:18px;height:18px;transform:rotate(90deg);color:#5b6575}
+.alb-pc{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px 12px;background:var(--alSun);color:var(--alSunInk);border-top:2px dashed rgb(255 255 255/.55);position:relative}
+.alb-pc::before,.alb-pc::after{content:"";position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--bg)}
+.alb-pc::before{left:-8px}.alb-pc::after{right:-8px}
+.alb-pc b{font:400 32px/1 AB,sans-serif}
+.alb-pc span{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-align:right;line-height:1.3}
+.alb-pc.sinN{justify-content:center}.alb-pc.sinN span{text-align:center;font-size:12.5px}
+html[data-diseno="album"] .alb-th{display:flex;justify-content:center;padding:10px 0 0}
+html[data-diseno="album"] .bh>.bic{display:none}
+html[data-diseno="album"] .bh.bhg{font-family:AB,sans-serif!important;font-size:17px!important;color:var(--ink)!important;text-shadow:none!important}html[data-diseno="album"] .bh.bhg::before,html[data-diseno="album"] .bh.bhg::after{display:none!important}html[data-diseno="album"] .bh .bim{display:none!important}
+.alb-th .thb{position:static}
+.alb-sellos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;padding:18px 16px 2px}
+.alb-sellos button{width:58px;height:58px;border-radius:50%;border:2px dashed var(--c);background:none;color:var(--c);font:400 12px/1 AB,sans-serif;text-transform:uppercase;cursor:pointer;transform:rotate(var(--r));box-shadow:inset 0 0 0 4px var(--bg),inset 0 0 0 5px var(--c)}
+.alb-sellos button:nth-child(odd){--r:-8deg}.alb-sellos button:nth-child(even){--r:6deg}
+.alb-sellos button:active{transform:scale(1.08)}
+.alb-sellos p{flex-basis:100%;margin:0;text-align:center;font-size:12px;color:var(--soft)}
+.gd{border-top:1px solid var(--line);padding:8px 0}.gd summary{cursor:pointer;list-style:none;font-size:15px}.gd summary::-webkit-details-marker{display:none}.gd summary::after{content:" +";color:var(--steel)}.gd[open] summary::after{content:" –"}.gd p{margin:8px 0 0;font-size:15px;line-height:1.55}
+@media (max-width:350px){.alb-band{padding:14px 14px 42px}.alb-k{padding-right:84px}.alb-sello{width:74px;height:74px;font-size:10px}.alb-pase{margin:-28px 12px 0}}
+</style>
 </head>
 <body>
 <header class="top"><nav role="tablist" id="nav">
@@ -1438,6 +1501,7 @@ html,body{touch-action:pan-x pan-y}
 
 <div class="app">
 <section id="s-viaje">
+  <div class="alb" id="alb"></div>
   <div class="bnr" aria-hidden="true" id="bnr"></div>
   <div class="hh"><h1 class="brand medi" id="vtitulo">Escapada</h1><div class="hs"><div><p class="sub" id="vsub"></p><p class="sub2" id="vsub2"></p></div><button type="button" class="thb" id="thOpen" aria-haspopup="dialog" aria-controls="thSheet"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.4-9-7.4Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>Estilo app</button></div></div>
   <div class="carw"><div class="car" id="car"></div>
@@ -1446,6 +1510,8 @@ html,body{touch-action:pan-x pan-y}
   </div>
   <div class="dots" id="dots" aria-hidden="true"></div>
   <div class="pad" id="nowbox"></div>
+  <div class="alb alb-sellos" id="albsellos"></div>
+  <div class="alb alb-th" id="albth"></div>
   <div class="pad">
     <div class="box blk wxb" id="wxbox"></div>
     <div class="box blk" id="anf"><h3 class="bh"><img class="bic" src="fotos/ic-casa.webp" alt=""><span id="anftit"></span></h3><div id="dirbox"></div></div>
@@ -1596,7 +1662,7 @@ const trayOf=x=>TRAY.filter(t=>t.f===x.f);
 const trayLi=(x,pre)=>trayOf(x).map(t=>`<li><span class="ic">${ico(TIC[t.tipo]||"train")}</span><span><b>${pre||""}${TNOM[t.tipo]||"Trayecto"} ${esc(t.de)} → ${esc(t.a)}</b>${t.sale?` · sale ${esc(t.sale)}`:""}${t.num?` · ${esc(t.num)}`:""}</span></li>`).join("");
 
 /* textos y módulos según el viaje */
-document.title=APP;$("vtitulo").textContent=APP;$("vsub").textContent=T.sub;$("vsub2").textContent=T.sub2;$("plannota").textContent=T.planNota||"";$("plannota").hidden=!T.planNota;$("comerintro").textContent=T.comer||"";$("vtit").value=APP;
+document.title=APP;$("vtitulo").textContent=APP;$("vsub").textContent=T.sub;$("vsub2").textContent=T.sub2;$("plannota").textContent=T.planNota||"";$("plannota").hidden=!T.planNota;$("comerintro").textContent=T.comer||"";if(T.platosTit)$("platosbox").querySelector(".bh").lastChild.textContent=T.platosTit;$("vtit").value=APP;
 if(TREN&&TREN.length){$("viajetit").textContent=T.viaje;$("viajeico").src="fotos/"+T.viajeIco}else $("viajebox").hidden=true;
 if(ANF)$("anftit").textContent=ANF.titulo;else $("anf").hidden=true;
 if(!RN||!RN.length){$("rinh").hidden=true;$("rinbox").hidden=true}
@@ -1646,6 +1712,32 @@ function fitCar(){const sv=$("s-viaje"),car=$("car");if(sv.hidden||!car.children
 addEventListener("resize",()=>requestAnimationFrame(fitCar));new ResizeObserver(carState).observe($("car"));
 /* en un viaje de varias ciudades, la tarjeta de la ciudad de hoy queda a la vista */
 function carToToday(){if(!MCITY)return;const f=phase();if(f.p!=="day")return;const k=CI.findIndex(c=>c.n===f.x.c),car=$("car"),el=car.querySelector(`[data-city="${CSS.escape(f.x.c)}"]`);if(k>0&&el)car.scrollLeft=el.offsetLeft-car.firstElementChild.offsetLeft;carState()}
+/* ---------- diseño «Álbum de viaje» (DISENO:"album"): portada con polaroids, pase de abordar con cuenta atrás y timbres ----------
+   PORTADA = {kicker, titulo:"¡A|zarpar!" (lo que va después de | sale en color), sello:["Los Ángeles","2027"], polas:[[foto, texto, ciudad], …]} */
+const ALB=V.DISENO==="album",PORT=V.PORTADA||{};
+const VUE=TRAY.filter(t=>t.tipo==="avion");
+const VIDA=VUE[0];
+/* el pase muestra el próximo vuelo: la ida hasta el día que se vuela; después, la vuelta */
+const nextVuelo=()=>{const t=NOW(),k=`${t.y}-${pad(t.mo+1)}-${pad(t.d)}`;return VUE.find(v=>v.f>=k)||VUE[VUE.length-1]};
+function albPase(){const el=$("albpp"),v=nextVuelo();if(!el||!v)return;const fd=fx(v.f),cod=v.cod||[];
+  el.innerHTML=`<b>${esc(cod[0]||v.de)}</b><small>${ico("plane",2)}${esc(WD[dOf(fd).getDay()])} ${fd.d} ${MSC[fd.mo]}</small><b>${esc(cod[1]||v.a)}</b>`}
+const fx=f=>{const [y,mo,d]=f.split("-").map(Number);return{y,mo:mo-1,d}};
+function albCount(){albPase();const el=$("albpc");if(!el)return;const f=phase();let n="",t="";
+  if(f.p==="before"){n=f.left;t=f.left===1?"día para<br>despegar":"días para<br>despegar"}
+  else if(f.p==="after")t="¡Bienvenidos de vuelta!";
+  else if(f.p==="gap"){n=f.left;t=f.left===1?"día para<br>el plan":"días para<br>el plan"}
+  else if(VUE.some(v=>v.f===f.x.f)){const v=VUE.find(v=>v.f===f.x.f);t=`${f.x.i===0?"¡Hoy despegan!":"Hoy vuelan a casa"}${v.sale?" · "+esc(v.sale):""}`}
+  else{n=`Día ${f.x.i+1}`;t=`de ${DIAS.length}`}
+  el.className="alb-pc"+(n===""?" sinN":"");el.innerHTML=(n!==""?`<b>${n}</b>`:"")+`<span>${t}</span>`}
+if(ALB){const tit=String(PORT.titulo||APP).split("|"),pol=(PORT.polas||CI.slice(0,3).map(c=>[c.f,c.n,c.n])).slice(0,3);
+  $("alb").innerHTML=`<div class="alb-band"><p class="alb-k">${esc(PORT.kicker||T.sub||"")}</p><h1 class="alb-t">${esc(tit[0])}${tit[1]?`<br><em>${esc(tit[1])}</em>`:""}</h1>`+
+   (PORT.sello?`<div class="alb-sello" aria-hidden="true"><span>${PORT.sello.map(esc).join("<br>")}</span></div>`:"")+
+   (pol.length?`<div class="alb-polas">${pol.map(([f,n,c])=>`<button type="button" class="alb-pola" data-city="${esc(c||n)}" aria-label="Ver ${esc(n)}"><div class="ph">${f?`<img src="fotos/${esc(f)}.jpg" alt="" onerror="this.remove()">`:""}</div><span>${esc(n)}</span></button>`).join("")}</div>`:"")+
+   `</div>`+
+   `<div class="alb-pase">${VIDA?`<div class="alb-pp" id="albpp"></div>`:""}<div class="alb-pc" id="albpc"></div></div>`;
+  
+  $("albsellos").innerHTML=CI.filter(c=>cDays(c.n).length).map(c=>`<button type="button" data-city="${esc(c.n)}" style="--c:${c.col}" aria-label="Ir a ${esc(c.n)}">${esc(c.s||c.n.slice(0,3))}</button>`).join("")+`<p>Toca un timbre para ir a ese día.</p>`;
+  $("albth").appendChild($("thOpen"));albCount()}
 
 /* ---------- «Hoy» ---------- */
 function hoyBox(){const f=phase(),h=Math.floor(f.t.m/60);
@@ -1736,7 +1828,7 @@ function selDay(i,scroll){if(i==null||i===""||!DIAS[+i])return;DSEL=+i;const f=p
   const c=$("dch").querySelector(".on");if(c)c.scrollIntoView({block:"nearest",inline:"center"});if(scroll)goTo($("planh"),topH()+8)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-dsel]");if(!b||b.disabled)return;if(b.closest("#mapdays")){DSEL=+b.dataset.dsel;LM&&LM.closePopup();drawMap();return}selDay(b.dataset.dsel,!!b.closest("#dnav"))});
 function renderHome(){const f=phase(),k=f.p==="day"&&f.x.i===DSEL&&f.t.m<f.x.fin?curIdx(f.t.m,f.x):-2;dirBox();
-  $("nowbox").innerHTML=hoyBox();
+  $("nowbox").innerHTML=hoyBox();if(ALB)albCount();
   renderDay(k);
   const done=LS("tareas")||{};
   $("tareas").innerHTML=(TAREAS||[]).map(([k2,tx])=>`<label class="chk"><input type="checkbox" data-t="${k2}"${done[k2]?" checked":""}><span>${esc(tx)}</span></label>`).join("");
@@ -1853,7 +1945,7 @@ $("mapchips").onclick=e=>{const b=e.target.closest("[data-mk]");if(!b)return;mk=
 /* ---------- útil: trayectos, reservas, gastos, conversor y emergencias (cada uno solo si está en viaje.js) ---------- */
 const RESV=V.RESERVAS,GAS=V.GASTOS,MON=V.MONEDAS,SOS=V.EMERGENCIAS||[];
 const HAY={tray:TRAY.length>0,res:!!(RESV&&RESV.lista&&RESV.lista.length),gas:!!GAS,mon:!!(MON&&MON.lista&&MON.lista.length>1),sos:SOS.length>0};
-const UTIL=HAY.tray||HAY.res||HAY.mon||HAY.sos;
+const UTIL=HAY.tray||HAY.res||HAY.mon||HAY.sos||!!(V.UTIL_EXTRA&&V.UTIL_EXTRA.length);
 function renderTray(){const f=phase(),hk=f.p==="day"?f.x.k:f.p==="after"?1e9:0;
   return TRAY.map(t=>{const x=DIAS.find(d=>d.f===t.f),[y,mo,d]=t.f.split("-").map(Number),k=y*10000+(mo-1)*100+d,dd={y,mo:mo-1,d},col=ciOf(t.a).col;
     return `<div class="leg${k===hk?" now":""}${k<hk?" past":""}" style="--c:${CI.some(c=>c.n===t.a)?col:CI.some(c=>c.n===t.de)?ciOf(t.de).col:"var(--steel2)"}"><div class="lh"><span class="ld"><b>${d}</b><small>${wd(dd)} ${MSC[mo-1]}</small></span><span><b>${esc(t.de)} → ${esc(t.a)}</b>${t.est?`<small>${esc(t.est)}</small>`:""}</span>${t.dur?`<span class="du">${ico(TIC[t.tipo]||"train",2)}${esc(t.dur)}</span>`:`<span class="du">${ico(TIC[t.tipo]||"train",2)}</span>`}</div>
@@ -1881,13 +1973,15 @@ function renderMon(){const L0=MON.lista,q=MON.rapidos||[5,10,20,50,100];
 const fxNum=s=>{s=String(s).trim().replace(/\s/g,"");if(/,\d{1,2}$/.test(s))s=s.replace(/\./g,"").replace(",",".");else s=s.replace(/[.,](?=\d{3}(\D|$))/g,"").replace(",",".");return parseFloat(s)};
 document.addEventListener("input",e=>{const i=e.target.closest("[data-fx]");if(i){fxV={c:i.dataset.fx,v:fxNum(i.value)||0};fxFill(true)}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-fxq]");if(b){fxV={c:MON.lista[0][0],v:+b.dataset.fxq};const el=document.querySelector(`[data-fx="${fxV.c}"]`);if(el)el.value=fxFmt(fxV.v,fxV.c);fxFill(true)}});
-function renderSos(){return SOS.map(([n,l,s,wa])=>`<div class="tel"><span><b class="tl0">${esc(l)}</b>${s?`<small>${esc(s)}</small>`:""}</span><span class="tls"><a class="tl" href="tel:${esc(String(n).replace(/[^\d+]/g,""))}" aria-label="Llamar a ${esc(l)}">${ico("phone",2)}${esc(n)}</a>${wa?`<a class="tl wa" href="https://wa.me/${String(wa).replace(/\D/g,"")}" target="_blank" rel="noopener" aria-label="WhatsApp de ${esc(l)}">${ico("wa",2)}</a>`:""}</span></div>`).join("")}
+function renderSos(){return SOS.map(([n,l,s,wa])=>`<div class="tel${String(n).length>6?" lg":""}"><span><b class="tl0">${esc(l)}</b>${s?`<small>${esc(s)}</small>`:""}</span><span class="tls"><a class="tl" href="tel:${esc(String(n).replace(/[^\d+]/g,""))}" aria-label="Llamar a ${esc(l)}">${ico("phone",2)}${esc(n)}</a>${wa?`<a class="tl wa" href="https://wa.me/${String(wa).replace(/\D/g,"")}" target="_blank" rel="noopener" aria-label="WhatsApp de ${esc(l)}">${ico("wa",2)}</a>`:""}</span></div>`).join("")}
 const gasTab=()=>!$("navgastos").hidden;
 function renderUtil(){const S=[];
   if(HAY.tray)S.push(["u-tray","Trayectos",TRAY.some(t=>t.tipo==="avion")?"plane":"train",`<div class="legs2">${renderTray()}</div>`]);
   if(HAY.res)S.push(["u-res","Mis reservas","ticket",`<div id="rbox">${renderRes()}</div>`]);
   if(HAY.gas&&!gasTab()){const tot=gTot();S.push(["u-gas","Gastos","euro",`<p class="note">${tot?`Llevas <b>${gFmt(tot)}</b> anotados.`:"Anota lo que gastas cada día y mira cuánto llevas."}</p><div class="acts" style="margin-top:10px"><button class="btn" type="button" data-go="gastos">Abrir gastos</button></div>`])}
   if(HAY.mon)S.push(["u-mon","Conversor de monedas","euro",renderMon()]);
+  /* cajas propias del viaje (UTIL_EXTRA = [[id, título, icono, html], …]): el auto, el hotel, el barco, guías… */
+  (V.UTIL_EXTRA||[]).forEach(b=>S.push([b[0],b[1],b[2],String(b[3]).replace(/\{\{ic:(\w+)\}\}/g,(_,k)=>`<span class="ic">${ico(k)}</span>`)]));
   if(HAY.sos)S.push(["u-sos","Emergencias","sos",`<div>${renderSos()}</div>${V.EMERG_NOTA?`<p class="note" style="margin-top:10px">${V.EMERG_NOTA}</p>`:""}`]);
   $("uchips").hidden=S.length<3;$("uchips").innerHTML=S.map(([id,t])=>`<button type="button" data-uj="${id}">${t}</button>`).join("");
   $("utilbox").innerHTML=S.map(([id,t,ic,h])=>`<div class="box blk" id="${id}"><h3 class="bh"><span class="bi">${ico(ic,2)}</span>${t}</h3>${h}</div>`).join("");
@@ -2011,7 +2105,7 @@ window.etFitTitle=fit;fit();addEventListener("resize",fit);document.fonts&&docum
 </div><button type="button" class="tha r" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="thd" aria-hidden="true"></div></div></div>
 <script>
 /* estilo de la app: el del cuestionario por defecto; el viajero puede cambiarlo y queda guardado */
-(function(){const QUIZ=(window.VIAJE&&VIAJE.ESTILO)||"noche",K=PFX+"theme",TC={noche:"#0b0c0f",luminoso:"#f7f7f5",cobalto:"#f6f7fb",calido:"#f6efe3",natura:"#111d17",sepia:"#f3ead8",mar:"#f4f8fb",atardecer:"#1e1424",nordico:"#eef0f2",contraste:"#000000",rosa:"#fcf1f4",morado:"#17122a"};
+(function(){const QUIZ=(typeof VIAJE!=="undefined"&&VIAJE.ESTILO)||"noche",K=PFX+"theme",TC={noche:"#0b0c0f",luminoso:"#f7f7f5",cobalto:"#f6f7fb",calido:"#f6efe3",natura:"#111d17",sepia:"#f3ead8",mar:"#f4f8fb",atardecer:"#1e1424",nordico:"#eef0f2",contraste:"#000000",rosa:"#fcf1f4",morado:"#17122a"};
 function set(t,save){if(!TC[t])t="noche";document.documentElement.dataset.theme=t;const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=TC[t];
 document.querySelectorAll("[data-thm]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.thm===t));if(save)try{localStorage.setItem(K,t)}catch(e){}document.dispatchEvent(new Event("themechange"))}
 let t=QUIZ;try{t=localStorage.getItem(K)||QUIZ}catch(e){}set(t);

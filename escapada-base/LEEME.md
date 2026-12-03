@@ -26,10 +26,18 @@ Para ver un viaje de varios días con todo encendido: abrir la app con **?ejempl
    - `MONEDAS`: conversor; la primera es la moneda del lugar. Tasas del día con internet, y las de viaje.js sin internet.
    - `EMERGENCIAS`: teléfonos que se marcan al tocarlos (y WhatsApp si se pone el cuarto dato).
    - `FOTOS_MAX`: cuántas fotos caben (por defecto 40 en un día y 300 en varios días).
-4. **fotos/**: las fotos de los lugares y las ciudades con los nombres que usa viaje.js.
-5. **sw.js**: cambiar `V` y `T` al prefijo nuevo y el `startsWith(...)` igual al prefijo.
-6. **manifest.json** e iconos: nombre e icono de la app.
-7. Antes de entregar, revisar la lista obligatoria (checklist del proyecto).
+4. **Diseño «Álbum de viaje»** (opcional, en viaje.js; sin esto la app se ve como siempre):
+   - `DISENO="album"`: papel, polaroids, pase de abordar y timbres, como los brochures. Letras Archivo Black y DM Sans (fonts/).
+   - `PORTADA={kicker:"Familia X · Feb 2027", titulo:"¡A|zarpar!", sello:["Los","Ángeles","2027"], polas:[[foto, texto, ciudad], …]}` (lo que va después de `|` sale en color; hasta 3 polaroids, que llevan a la ciudad).
+   - El pase de abordar sale solo del primer vuelo de `TRAYECTOS` (`cod:["SCL","LAX"]` para las siglas) y cambia al vuelo de vuelta después de la ida; abajo, la cuenta atrás («64 días para despegar», «Día 6 de 11», «¡Hoy despegan!»).
+   - Los timbres son las `CIUDADES`: `s` = sigla del timbre, `col` = color.
+   - Va con cualquier `ESTILO`; pensado sobre todo para `"mar"` (Mar Mediterráneo).
+5. **Cajas propias en «Útil»**: `UTIL_EXTRA=[[id, título, icono, html], …]` (el auto, el hotel, el barco, una guía para leer…). Dentro del html, `{{ic:boat}}` pone un icono de la app.
+6. `T.platosTit`: otro título para la caja «Qué probar» de Comer.
+7. **fotos/**: las fotos de los lugares y las ciudades con los nombres que usa viaje.js.
+8. **sw.js**: cambiar `V` y `T` al prefijo nuevo y el `startsWith(...)` igual al prefijo.
+9. **manifest.json** e iconos: nombre e icono de la app.
+10. Antes de entregar, revisar la lista obligatoria (checklist del proyecto).
 
 ## Siempre incluido
 Plan con «Hoy», mapa (Esri) con «Dónde estoy», tiempo (una previsión por ciudad, unos 15 días antes), comer, **Mis fotos** (el usuario sube las suyas, quedan en su teléfono; en un viaje largo se ordenan por día y se marcan ⭐ favoritas) y **Mi video** (se crea en el teléfono con música, de 30 a 60 s; en un viaje largo: resumen con las favoritas, o una ciudad o un día).
