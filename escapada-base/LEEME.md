@@ -55,6 +55,8 @@ Para ver un viaje de varios días con todo encendido: abrir la app con **?ejempl
 ## Siempre incluido
 Plan con «Hoy», mapa (**Mapbox Outdoors**, clave «Apps de viaje» en `MBK` de viaje.js (y en el `return` de VIAJE; la clave está en index.html de la-asz-q4n); solo funciona en viajes-a-la-medida.pages.dev y javierov.github.io; sin `MBK`, en otro sitio o con `MAPA:"esri"` en viaje.js, usa Esri; `?mapbox` lo fuerza para probar) con «Dónde estoy», tiempo (una previsión por ciudad, unos 15 días antes), comer, **Mis fotos** (el usuario sube las suyas, quedan en su teléfono; en un viaje largo se ordenan por día y se marcan ⭐ favoritas) y **Mi video** (se crea en el teléfono con música, de 30 a 60 s; en un viaje largo: resumen con las favoritas, o una ciudad o un día).
 
+**Buscador con sugerencias** (desde el 6 dic 2026) en el Plan, bajo las fotos grandes: desde 2 letras y sin tildes busca paradas, ciudades y sitios para comer; al tocar uno abre la parada, el día o el punto del mapa. Es una «mejora común»: ver la nota «Mejoras comunes de las apps» en el Drive de Javier.
+
 ## Prueba de fecha
 `#prueba-21-12` = día 21 a las 12:00 (`#prueba-21-1230` = 12:30). En un viaje de varios días, el número es el día del mes.
 

@@ -534,6 +534,16 @@ button.ft{font:inherit}
 .sc.sjust{animation:sjust .7s ease}@keyframes sjust{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:none}}
 #nav button{letter-spacing:.01em!important}@media (max-width:420px){#nav button{letter-spacing:0!important;font-size:10px!important}}@media (max-width:345px){#nav button{font-size:9.2px!important}}
 .scred{margin-top:16px;font-size:13px}.scred summary{cursor:pointer;color:var(--mute);font-weight:600}.scred p{margin-top:6px;font-size:12.5px}
+/* buscador con sugerencias desde 2 letras (mejora común, 6 dic 2026: de Mi recetario y Viajes por Catalunya) */
+.tqw{position:relative;margin:14px 0 4px}
+.tq{width:100%;box-sizing:border-box;min-height:46px;border-radius:23px;border:1.5px solid var(--line2);background:var(--fill);color:var(--ink);font:inherit;font-size:16px;padding:0 18px}
+.tq::placeholder{color:var(--mute)}
+.tqs{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;background:var(--fill2);border:1.5px solid var(--line2);border-radius:16px;box-shadow:0 16px 36px rgb(0 0 0/.35);max-height:60vh;overflow:auto}
+.tqs button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 14px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.tqs button:first-child{border-top:0}.tqs button[aria-selected=true],.tqs button:hover{background:var(--fill)}
+.tqs .ti{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--fill);color:var(--title)}.tqs .ti svg{width:20px;height:20px}
+.tqs b{display:block;font-weight:700;line-height:1.25}.tqs b mark{background:none;color:var(--title);text-decoration:underline;text-underline-offset:3px}.tqs small{color:var(--soft);font-size:13px}
+.tqs .nz{padding:12px 14px;color:var(--soft);font-size:14px}
 </style>
 <style>/* Leaflet 1.9.4 — BSD-2-Clause, © Volodymyr Agafonkin */
 /* required styles */
@@ -1574,6 +1584,7 @@ html[data-diseno="album"] .bh.bhg{font-family:AB,sans-serif!important;font-size:
     <button type="button" class="arr r" id="arrR" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <div class="dots" id="dots" aria-hidden="true"></div>
+  <div class="pad"><div class="tqw"><input type="search" class="tq" id="tq" placeholder="Buscar en el viaje…" aria-label="Buscar un lugar, una ciudad o dónde comer" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tqs"><div class="tqs" id="tqs" role="listbox" aria-label="Resultados" hidden></div></div></div>
   <div class="pad" id="nowbox"></div>
   <div class="alb alb-sellos" id="albsellos"></div>
   <div class="alb alb-th" id="albth"></div>
@@ -2140,6 +2151,28 @@ function route_(){
   if(id==="gastos"){renderG();window.scrollTo({top:0})}
   if(id==="mapa"){if(!pendPt)window.scrollTo({top:0});drawMap(pendPt);if(pendPt){const el=$("mapbox");setTimeout(()=>goTo(el,70),50)}pendPt=null}}
 window.addEventListener("hashchange",route_);
+
+/* ---------- buscador con sugerencias (mejora común, 6 dic 2026): paradas, ciudades y dónde comer; desde 2 letras y sin tildes ---------- */
+(()=>{const q=$("tq"),box=$("tqs");if(!q||!box)return;
+ const nrm=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[·'’]/g,"");
+ const IX=[];
+ ST.forEach((s,i)=>{if(!s.n)return;IX.push({n:s.n,sub:(MULTI?cap(wdl(DIAS[s.di]))+" "+DIAS[s.di].d+" · ":"")+(s.h||""),ic:s.ic||"pin",at:`data-stop="${i}"`})});
+ if(MCITY)CI.forEach(c=>IX.push({n:c.n,sub:(c.pais?c.pais+" · ":"")+"ciudad del viaje",ic:"pin",at:`data-city="${esc(c.n)}"`}));
+ (R||[]).forEach((r,i)=>{if(!r||!r[0])return;IX.push({n:r[0],sub:"Dónde comer"+(r[5]?" · "+r[5]:""),ic:"pin",at:r[6]!=null?`data-pt="c${i}"`:`data-go="comer"`})});
+ let L=[],k=-1;
+ const close=()=>{box.hidden=true;q.setAttribute("aria-expanded","false");k=-1};
+ const mark=(nm,t)=>{const n=nrm(nm),i=n.indexOf(t);return i<0||n.length!==nm.length?esc(nm):esc(nm.slice(0,i))+"<mark>"+esc(nm.slice(i,i+t.length))+"</mark>"+esc(nm.slice(i+t.length))};
+ const draw=()=>{const t=nrm(q.value.trim());if(t.length<2){close();return}
+  const seen=new Set();L=IX.map(x=>{const n=nrm(x.n);return [n.startsWith(t)?0:n.split(/[\s-]+/).some(w=>w.startsWith(t))?1:n.includes(t)?2:9,x]}).filter(([sc,x])=>sc<9&&!seen.has(x.at)&&seen.add(x.at)).sort((a,b)=>a[0]-b[0]||a[1].n.localeCompare(b[1].n,"es")).slice(0,6).map(a=>a[1]);k=-1;
+  box.innerHTML=L.length?L.map((x,i)=>`<button type="button" role="option" id="tqo${i}" aria-selected="false" ${x.at}><span class="ti">${ico(x.ic,2)}</span><span><b>${mark(x.n,t)}</b><small>${esc(x.sub)}</small></span></button>`).join(""):'<div class="nz">No hay nada con ese nombre en el viaje.</div>';
+  box.hidden=false;q.setAttribute("aria-expanded","true")};
+ const hi=()=>{[...box.querySelectorAll("button")].forEach((b,i)=>b.setAttribute("aria-selected",i===k));q.setAttribute("aria-activedescendant",k>=0?"tqo"+k:"")};
+ q.addEventListener("input",draw);q.addEventListener("focus",draw);
+ q.addEventListener("keydown",e=>{if(box.hidden)return;const bs=box.querySelectorAll("button");if(e.key==="ArrowDown"){k=Math.min(bs.length-1,k+1);hi();e.preventDefault()}else if(e.key==="ArrowUp"){k=Math.max(0,k-1);hi();e.preventDefault()}else if(e.key==="Enter"&&bs.length){bs[Math.max(0,k)].click();e.preventDefault()}else if(e.key==="Escape")close()});
+ box.addEventListener("mousedown",e=>e.preventDefault());
+ box.addEventListener("click",e=>{if(e.target.closest("button")){try{ev("buscador")}catch(x){}setTimeout(()=>{close();q.value="";q.blur()},0)}});
+ document.addEventListener("click",e=>{if(!e.target.closest(".tqw"))close()});
+})();
 document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=ico(e.dataset.ic,2));
 route_();fixImgs(document);loadVia();if(dirV()&&!dirLL())geoAnf();
 {const f=phase();if(f.p==="day"&&f.x.i!==DSEL)loadWx(f.x.c)}
