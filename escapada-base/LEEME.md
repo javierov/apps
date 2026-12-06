@@ -33,17 +33,33 @@ Para ver un viaje de varios días con todo encendido: abrir la app con **?ejempl
    - Los timbres son las `CIUDADES`: `s` = sigla del timbre, `col` = color.
    - Va con cualquier `ESTILO`; pensado sobre todo para `"mar"` (Mar Mediterráneo).
 5. **Cajas propias en «Útil»**: `UTIL_EXTRA=[[id, título, icono, html], …]` (el auto, el hotel, el barco, una guía para leer…). Dentro del html, `{{ic:boat}}` pone un icono de la app.
-6. `T.platosTit`: otro título para la caja «Qué probar» de Comer.
-7. **fotos/**: las fotos de los lugares y las ciudades con los nombres que usa viaje.js.
-8. **sw.js**: cambiar `V` y `T` al prefijo nuevo y el `startsWith(...)` igual al prefijo.
-9. **manifest.json** e iconos: nombre e icono de la app.
-10. Antes de entregar, revisar la lista obligatoria (checklist del proyecto).
+6. **Módulos de «¡A zarpar!»** (dic 2026; en viaje.js, todos opcionales — modelo en `ejemplo-vacaciones.js`):
+   - `RELOJ={casa:"Santiago",tzCasa:"America/Santiago"}`: dos relojes en la portada álbum (hora del lugar y de casa; la ciudad puede llevar `tz` y `corto`).
+   - `ESPECIAL=[{f, t, s}]`: saludo en la portada ese día (cumpleaños…).
+   - `MALETA=[[grupo,[[id,texto],…]],…]`: lista para marcar; antes del viaje sale arriba con «Antes de salir». `TAREAS` acepta un tercer dato (fecha o nota).
+   - `COSTOS={fecha:[[texto, número o "se paga allá"],…]}`: «Lo que se paga este día», en la moneda de `GASTOS`.
+   - `SECRETOS={fecha:[título, texto, lat, lon, búsqueda]}` + `SECRETOS_FOTO={fecha:"foto"}` + `SECRETOS_CRED`: pestaña «Secretos» (foto borrosa y candado hasta su día) y caja en el día. Sin `SECRETOS` no hay pestaña. **Mi video** vive ahora dentro de «Fotos» (`#video` lleva ahí).
+   - `LLUVIA_DIA={fecha:texto}`: plan B de ese día, arriba de «Si llueve».
+   - `AUDIOS=[{id,n,src,ok,stop}]`: botón «▶ Audioguía» en la parada y caja en Útil (`ok:false` = «se está grabando»).
+   - `OPINION={desde,hora,wa,quien,usos}`: «¿Cómo les fue?» desde el último día; se manda por WhatsApp.
+   - `AUTO={n:"la SUV",btn:"📍 Estacioné aquí"}`: panel «¿Dónde quedó…?» con el GPS, dentro de la caja del viaje (necesita `TREN`).
+   - Vuelos: `live:"LAN602"` en un vuelo de `TRAYECTOS` pone «Vuelo en vivo: retraso y puerta» (FlightAware) ese día.
+   - `PORTADA.video={mp4:"video/portada-loop.mp4",foto:"fotos/portada-loop.jpg"}`: video en loop detrás del título (diseño álbum). Sin movimiento o sin internet, la foto quieta. Sumar la foto a `FILES` de sw.js (el mp4 no se guarda: va por streaming).
+   - Siempre: «Cerca de mí» en Útil (farmacia, baño, cajero, café; con GPS e internet) y la ventana «Cómo instalar la app» (sale sola en el celular la primera vez; `escInst()` la abre, por ejemplo desde un botón en `UTIL_EXTRA`).
+7. `T.platosTit`: otro título para la caja «Qué probar» de Comer.
+8. **fotos/**: las fotos de los lugares y las ciudades con los nombres que usa viaje.js.
+9. **sw.js**: cambiar `V` y `T` al prefijo nuevo y el `startsWith(...)` igual al prefijo.
+10. **manifest.json** e iconos: nombre e icono de la app.
+11. Antes de entregar, revisar la lista obligatoria (checklist del proyecto).
 
 ## Siempre incluido
-Plan con «Hoy», mapa (Esri) con «Dónde estoy», tiempo (una previsión por ciudad, unos 15 días antes), comer, **Mis fotos** (el usuario sube las suyas, quedan en su teléfono; en un viaje largo se ordenan por día y se marcan ⭐ favoritas) y **Mi video** (se crea en el teléfono con música, de 30 a 60 s; en un viaje largo: resumen con las favoritas, o una ciudad o un día).
+Plan con «Hoy», mapa (**Mapbox Outdoors**, clave «Apps de viaje» en `MBK` de viaje.js (y en el `return` de VIAJE; la clave está en index.html de la-asz-q4n); solo funciona en viajes-a-la-medida.pages.dev y javierov.github.io; sin `MBK`, en otro sitio o con `MAPA:"esri"` en viaje.js, usa Esri; `?mapbox` lo fuerza para probar) con «Dónde estoy», tiempo (una previsión por ciudad, unos 15 días antes), comer, **Mis fotos** (el usuario sube las suyas, quedan en su teléfono; en un viaje largo se ordenan por día y se marcan ⭐ favoritas) y **Mi video** (se crea en el teléfono con música, de 30 a 60 s; en un viaje largo: resumen con las favoritas, o una ciudad o un día).
 
 ## Prueba de fecha
 `#prueba-21-12` = día 21 a las 12:00 (`#prueba-21-1230` = 12:30). En un viaje de varios días, el número es el día del mes.
+
+## Estadísticas
+GoatCounter cuenta en github.io y en pages.dev (`?yo` deja fuera un equipo; `?de=nombre` marca una demo).
 
 ## Al cambiar algo
 Subir la versión `V` de sw.js (viaje.js y las fotos se guardan en el teléfono).

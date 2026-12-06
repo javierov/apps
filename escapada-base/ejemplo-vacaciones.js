@@ -98,5 +98,27 @@ const GASTOS={presupuesto:60,moneda:"EUR",nota:"60 € al día por persona, sin 
 const MONEDAS={lista:[["EUR","Euro"],["CLP","Peso chileno"],["USD","Dólar"]],tasas:{EUR:1,CLP:1100,USD:1.16}};
 /* emergencias: número, nombre, nota, WhatsApp (opcional) */
 const EMERGENCIAS=[["112","Emergencias","Gratis desde cualquier celular, también sin saldo."],["091","Policía Nacional","Robos y denuncias."],["061","Urgencias médicas","En Cataluña también sirve el 112."]];
-return {APP,STATS,T,TRANSPORTE,ANF,CAJA,NOMBRE,ESTILO,BANY,BDN,CIUDADES,DIAS,RN,LLUVIA,RT,R,PLATOS,TAREAS,TRAYECTOS,RESERVAS,GASTOS,MONEDAS,EMERGENCIAS};
+/* ---- módulos nuevos (vienen de «¡A zarpar!», dic 2026). Todos opcionales: si no se ponen, no aparecen ---- */
+/* dos relojes en la portada (diseño álbum): la hora del lugar y la de casa */
+const RELOJ={casa:"Santiago",tzCasa:"America/Santiago"};
+/* un día especial: ese día la portada amanece con un saludo */
+const ESPECIAL=[{f:"2026-12-12",t:"¡Feliz cumple!",s:"Un cumpleaños junto al lago"}];
+/* la maleta: grupos de cosas para marcar (antes del viaje sale arriba, junto a la portada) */
+const MALETA=[["En el bolso de mano",[["doc","Documentos y tarjetas"],["carg","Cargador y batería externa"]]],["En la maleta",[["abrigo","Chaqueta abrigada"],["zap","Zapatos cómodos para caminar"]]]];
+/* lo que se paga cada día aparte (número = precio en la moneda de GASTOS; texto = «se paga allá») */
+const COSTOS={"2026-12-11":[["Entrada a la Catedral de Girona",9]],"2026-12-12":[["Barca por el lago","se paga allá"]]};
+/* lugares secretos: [título, texto, lat, lon, búsqueda en Google Maps]; se abren solo el día que toca. Con SECRETOS aparece la pestaña «Secretos» */
+const SECRETOS={"2026-12-11":["El paseo de la muralla","Suban a la muralla por los jardines de la Francesa: desde arriba se ven todos los tejados de Girona.",41.9878,2.8269,"Passeig de la Muralla Girona"],
+ "2026-12-12":["La Font de Can Morgat","Una fuente escondida en el camino del lago, donde los vecinos van a buscar agua.",null,null,""]};
+const SECRETOS_FOTO={"2026-12-11":"plaza","2026-12-12":"lago"};   /* foto de cada secreto (fotos/x.jpg); si no, la de la ciudad */
+const SECRETOS_CRED="Fotos de los lugares: Javier.";   /* créditos al pie de la pestaña (opcional) */
+/* plan B si llueve, por día */
+const LLUVIA_DIA={"2026-12-11":"El Museo de Historia de los Judíos, bajo techo, en vez de la muralla."};
+/* audioguías: un botón «Audioguía» en la parada (stop = nombre de la parada) y la caja en Útil; ok:false = «grabando» */
+const AUDIOS=[{id:"cat",n:"Catedral de Girona",src:"audio/aud-cat.mp3",ok:false,stop:"Catedral de Girona"}];
+/* «¿Cómo les fue?»: aparece el último día desde la hora dada (minutos) y se manda por WhatsApp */
+const OPINION={desde:"2026-12-13",hora:720,wa:"34600000000",quien:"Javier",usos:["El plan día a día","«Hoy»","El mapa","Comer","Fotos y video"]};
+/* el auto: panel «¿Dónde quedó…?» con el GPS (solo si hay auto de alquiler) */
+const AUTO={n:"el coche",btn:"📍 Aparqué aquí"};
+return {RELOJ,ESPECIAL,MALETA,COSTOS,SECRETOS,SECRETOS_FOTO,SECRETOS_CRED,LLUVIA_DIA,AUDIOS,OPINION,AUTO,APP,STATS,T,TRANSPORTE,ANF,CAJA,NOMBRE,ESTILO,BANY,BDN,CIUDADES,DIAS,RN,LLUVIA,RT,R,PLATOS,TAREAS,TRAYECTOS,RESERVAS,GASTOS,MONEDAS,EMERGENCIAS};
 })();
