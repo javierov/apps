@@ -27,7 +27,7 @@
 <body>
 <h1>Política de privacidad</h1>
 <p><strong>Viajes por Catalunya</strong> · app de Android de Lápiz Eléctrico</p>
-<p class="fecha">Última actualización: 3 de diciembre de 2026</p>
+<p class="fecha">Última actualización: 10 de diciembre de 2026</p>
 
 <p>Viajes por Catalunya es una guía de excursiones de un día en tren por Cataluña. Esta página explica qué información usa la app y qué ocurre con ella. En resumen: la app no tiene cuentas, no muestra anuncios y no recopila datos personales; solo cuenta de forma anónima qué pantallas y botones se usan, y puedes apagarlo.</p>
 
@@ -35,7 +35,12 @@
 <p>Lápiz Eléctrico. Para cualquier duda sobre esta política puedes escribir a <a href="mailto:viajesdisenadosamano@gmail.com">viajesdisenadosamano@gmail.com</a>.</p>
 
 <h2>Tu ubicación</h2>
-<p>Si le das permiso, la app usa la ubicación de tu teléfono (GPS) mientras está abierta. La usa para decirte dónde estás, qué estación te queda más cerca y avisarte de tu parada. La ubicación se procesa solo en tu teléfono. No se envía a ningún servidor ni se guarda fuera de él. Puedes retirar el permiso cuando quieras en los ajustes del teléfono; sin él, la app sigue funcionando, pero sin el modo viaje con GPS.</p>
+<p>Si le das permiso, la app usa la ubicación de tu teléfono (GPS) para decirte dónde estás, qué estación te queda más cerca y avisarte de tu parada.</p>
+<p>Cuando pulsas «Empezar viaje», la app sigue usando la ubicación aunque la cierres o bloquees la pantalla, para avisarte de la próxima parada y de cuándo bajarte. Mientras pasa esto, Android muestra un aviso fijo «Viaje en curso». Se para al pulsar «Terminar» o al acabar el viaje. Sin un viaje en curso, la app solo usa la ubicación mientras está en pantalla.</p>
+<p>La ubicación se procesa solo en tu teléfono. No se envía a ningún servidor ni se guarda fuera de él. Puedes retirar el permiso cuando quieras en los ajustes del teléfono; sin él, la app sigue funcionando, pero sin el modo viaje con GPS.</p>
+
+<h2>Avisos</h2>
+<p>Si le das permiso, la app muestra avisos en el teléfono durante un viaje (próxima parada, hora de volver) y puede leerlos en voz alta. Los crea el propio teléfono: no pasan por ningún servidor.</p>
 
 <h2>Lo que se guarda en tu teléfono</h2>
 <p>La app guarda en el propio teléfono tus preferencias (por ejemplo, el estilo de color, la voz, los pueblos que marcas como visitados) y el viaje que tienes en curso, para que no se pierda si cierras la app. Estos datos no salen del dispositivo. Se borran al desinstalar la app o al borrar sus datos desde los ajustes del teléfono.</p>
@@ -44,10 +49,13 @@
 <p>Para funcionar, la app pide información a estos servicios. Como en cualquier conexión a internet, cada servicio puede ver la dirección IP desde la que se conecta tu teléfono. La app no les envía tu nombre, tu ubicación ni ningún identificador tuyo.</p>
 <table>
   <tr><th>Servicio</th><th>Para qué</th><th>Qué recibe</th></tr>
-  <tr><td>Horarios de Rodalies (a través de un script de Google Apps Script propio)</td><td>Trenes en tiempo real, retrasos y avisos de obras</td><td>Código de estación, fecha y hora de consulta</td></tr>
+  <tr><td>Horarios de Rodalies (a través de un servicio propio en Cloudflare Workers y, como respaldo, un script propio de Google Apps Script)</td><td>Trenes en tiempo real, retrasos y avisos de obras</td><td>Códigos de las estaciones de origen y destino, fecha y hora de consulta</td></tr>
   <tr><td>Open-Meteo</td><td>Pronóstico del tiempo de cada pueblo</td><td>Coordenadas fijas de los pueblos de la app, no las tuyas</td></tr>
   <tr><td>OpenFreeMap</td><td>Mapa de calles</td><td>Las zonas del mapa que se muestran</td></tr>
-  <tr><td>GoatCounter (estadísticas anónimas)</td><td>Saber qué pantallas y botones se usan, para mejorar la app</td><td>Un evento por toque (por ejemplo «abrió el pueblo X»), el tamaño de pantalla y el país que se deduce de la conexión. Sin nombre, sin cuenta, sin cookies, sin identificador del teléfono y sin tu ubicación</td></tr>
+  <tr><td>GoatCounter (estadísticas anónimas)</td><td>Saber qué pantallas y botones se usan, para mejorar la app</td><td>Un evento por toque (por ejemplo «abrió el pueblo X»), el tamaño de pantalla y el país o la región aproximados que se deducen de la conexión. Sin nombre, sin cuenta, sin cookies, sin identificador del teléfono y sin tu ubicación</td></tr>
+  <tr><td>GitHub</td><td>Saber si hay una versión nueva de la app y actualizar fiestas, mercados y agenda sin sacar una versión nueva</td><td>Petición de dos archivos públicos de la app</td></tr>
+  <tr><td>Google Play</td><td>Avisar de actualizaciones y, a veces, pedirte una reseña al terminar un viaje (Google decide si muestra la ventana)</td><td>Lo que Google Play ya gestiona como tienda; la app no le envía datos tuyos</td></tr>
+  <tr><td>Google Apps Script (encuesta)</td><td>Recibir las respuestas de la encuesta, solo si la envías</td><td>Tus respuestas, el pueblo del viaje y la versión de la app</td></tr>
   <tr><td>Google Fonts</td><td>Tipo de letra de la app</td><td>Petición de la fuente</td></tr>
 </table>
 <p>Estos servicios tienen sus propias políticas de privacidad.</p>
@@ -58,7 +66,7 @@
 
 <h2>Enlaces y encuesta opcional</h2>
 <p>La app incluye enlaces a webs de turismo y de transporte. Al abrir un enlace sales de la app y pasa a aplicarse la política de esa web.</p>
-<p>También incluye un botón opcional «¿Qué tal tu viaje?» que abre una página aparte con una encuesta corta. Responderla es voluntario. Si la envías, el desarrollador recibe tus respuestas y, solo si tú lo escribes, el nombre con el que quieras firmarlas. Se usan para mejorar la app. Tu opinión solo se publica si lo indicas en la propia encuesta, con tu nombre o con tus iniciales. No escribas en ella datos que no quieras compartir. La página de la encuesta cuenta las visitas con el mismo contador anónimo (GoatCounter), que registra la página abierta, el tamaño de pantalla y la página de origen.</p>
+<p>Al final de un viaje, la app puede mostrar un botón opcional «¿Qué tal tu viaje?» con una encuesta corta de 5 preguntas, dentro de la propia app. Responderla es voluntario y no pide tu nombre. Si la envías, el desarrollador recibe tus respuestas, el pueblo al que fuiste y la versión de la app, y los guarda en una hoja de cálculo privada de Google. Se usan solo para mejorar la app y no se publican. No escribas en los campos de texto datos que no quieras compartir. Si no hay conexión, las respuestas esperan en tu teléfono hasta que la haya.</p>
 
 <h2>Menores</h2>
 <p>La app no está dirigida a menores de 18 años y no recoge conscientemente datos de ellos.</p>
