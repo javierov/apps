@@ -37,7 +37,7 @@
 <h2>Tu ubicación</h2>
 <p>Si le das permiso, la app usa la ubicación de tu teléfono (GPS) para decirte dónde estás, qué estación te queda más cerca y avisarte de tu parada.</p>
 <p>Cuando pulsas «Empezar viaje», la app sigue usando la ubicación aunque la cierres o bloquees la pantalla, para avisarte de la próxima parada y de cuándo bajarte. Mientras pasa esto, Android muestra un aviso fijo «Viaje en curso». Se para al pulsar «Terminar» o al acabar el viaje. Sin un viaje en curso, la app solo usa la ubicación mientras está en pantalla.</p>
-<p>La ubicación se procesa solo en tu teléfono. No se envía a ningún servidor ni se guarda fuera de él. Puedes retirar el permiso cuando quieras en los ajustes del teléfono; sin él, la app sigue funcionando, pero sin el modo viaje con GPS.</p>
+<p>La ubicación se procesa en tu teléfono y no se guarda fuera de él. Hay una sola excepción: cuando vas andando a una estación que está a menos de 4 km, la app envía tu posición y la de la estación al servicio de rutas a pie de FOSSGIS (routing.openstreetmap.de, con datos de OpenStreetMap) para dibujar el camino por las calles y calcular los minutos. Se envían solo esos dos puntos, sin tu nombre ni ningún identificador. El desarrollador no los recibe ni los guarda, y no se comparten con nadie más. FOSSGIS guarda sus registros técnicos según su propia política de privacidad. Puedes retirar el permiso cuando quieras en los ajustes del teléfono; sin él, la app sigue funcionando, pero sin el modo viaje con GPS.</p>
 
 <h2>Avisos</h2>
 <p>Si le das permiso, la app muestra avisos en el teléfono durante un viaje (próxima parada, hora de volver) y puede leerlos en voz alta. Los crea el propio teléfono: no pasan por ningún servidor.</p>
@@ -46,13 +46,14 @@
 <p>La app guarda en el propio teléfono tus preferencias (por ejemplo, el estilo de color, la voz, los pueblos que marcas como visitados) y el viaje que tienes en curso, para que no se pierda si cierras la app. Estos datos no salen del dispositivo. Se borran al desinstalar la app o al borrar sus datos desde los ajustes del teléfono.</p>
 
 <h2>Servicios externos que usa la app</h2>
-<p>Para funcionar, la app pide información a estos servicios. Como en cualquier conexión a internet, cada servicio puede ver la dirección IP desde la que se conecta tu teléfono. La app no les envía tu nombre, tu ubicación ni ningún identificador tuyo.</p>
+<p>Para funcionar, la app pide información a estos servicios. Como en cualquier conexión a internet, cada servicio puede ver la dirección IP desde la que se conecta tu teléfono. La app no les envía tu nombre ni ningún identificador tuyo, y solo el servicio de rutas a pie recibe tu ubicación (ver «Tu ubicación»).</p>
 <table>
   <tr><th>Servicio</th><th>Para qué</th><th>Qué recibe</th></tr>
   <tr><td>Horarios de Rodalies (a través de un servicio propio en Cloudflare Workers y, como respaldo, un script propio de Google Apps Script)</td><td>Trenes en tiempo real, retrasos y avisos de obras</td><td>Códigos de las estaciones de origen y destino, fecha y hora de consulta</td></tr>
   <tr><td>Open-Meteo</td><td>Pronóstico del tiempo de cada pueblo</td><td>Coordenadas fijas de los pueblos de la app, no las tuyas</td></tr>
   <tr><td>OpenFreeMap</td><td>Mapa de calles</td><td>Las zonas del mapa que se muestran</td></tr>
   <tr><td>GoatCounter (estadísticas anónimas)</td><td>Saber qué pantallas y botones se usan, para mejorar la app</td><td>Un evento por toque (por ejemplo «abrió el pueblo X»), el tamaño de pantalla y el país o la región aproximados que se deducen de la conexión. Sin nombre, sin cuenta, sin cookies, sin identificador del teléfono y sin tu ubicación</td></tr>
+  <tr><td>FOSSGIS (rutas a pie, routing.openstreetmap.de)</td><td>Dibujar el camino a pie hasta la estación y calcular los minutos</td><td>Tu posición y la de la estación, solo mientras vas andando a una estación a menos de 4 km</td></tr>
   <tr><td>GitHub</td><td>Saber si hay una versión nueva de la app y actualizar fiestas, mercados y agenda sin sacar una versión nueva</td><td>Petición de dos archivos públicos de la app</td></tr>
   <tr><td>Google Play</td><td>Avisar de actualizaciones y, a veces, pedirte una reseña al terminar un viaje (Google decide si muestra la ventana)</td><td>Lo que Google Play ya gestiona como tienda; la app no le envía datos tuyos</td></tr>
   <tr><td>Google Apps Script (encuesta)</td><td>Recibir las respuestas de la encuesta, solo si la envías</td><td>Tus respuestas, el pueblo del viaje y la versión de la app</td></tr>
