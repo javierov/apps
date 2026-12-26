@@ -13,6 +13,8 @@
   p, li { font-size: 1rem; }
   ul { padding-left: 1.2rem; }
   .fecha { color: #5b6773; font-size: .92rem; margin-bottom: 20px; }
+  nav { display: flex; gap: 18px; margin: 0 0 22px; font-size: .95rem; }
+  nav a { color: inherit; padding: 6px 0; } nav [aria-current] { font-weight: 700; text-decoration: none; }
   table { border-collapse: collapse; width: 100%; font-size: .94rem; }
   th, td { border-bottom: 1px solid #d9dde2; text-align: left; padding: 8px 6px; vertical-align: top; }
   th { color: #0e62a8; }
@@ -25,9 +27,10 @@
 </style>
 </head>
 <body>
+<nav aria-label="Idioma · Language"><a href="/privacidad-viajes-por-catalunya/" lang="es" hreflang="es" aria-current="page">Castellano</a><a href="/privacidad-viajes-por-catalunya/ca/" lang="ca" hreflang="ca">Català</a><a href="/privacidad-viajes-por-catalunya/en/" lang="en" hreflang="en">English</a></nav>
 <h1>Política de privacidad</h1>
 <p><strong>Viajes por Catalunya</strong> · app de Android de Lápiz Eléctrico</p>
-<p class="fecha">Última actualización: 25 de diciembre de 2026</p>
+<p class="fecha">Última actualización: 26 de diciembre de 2026</p>
 
 <p>Viajes por Catalunya es una guía de excursiones de un día en tren por Cataluña. Esta página explica qué información usa la app y qué ocurre con ella. En resumen: la app no tiene cuentas, no muestra anuncios y no recopila datos personales; solo cuenta de forma anónima qué pantallas y botones se usan, y puedes apagarlo.</p>
 
@@ -36,7 +39,7 @@
 
 <h2>Tu ubicación</h2>
 <p>Si le das permiso, la app usa la ubicación de tu teléfono (GPS) para decirte dónde estás, qué estación te queda más cerca y avisarte de tu parada.</p>
-<p>Si pulsas «Estoy ahí ahora» en «Dónde duermes», la app guarda ese punto solo en tu teléfono, para elegir la estación más cercana y calcular el último tramo a pie al volver. No se envía a ningún sitio y puedes borrarlo con «Quitar la marca».</p>
+<p>Si pulsas «Estoy ahí ahora» en «Dónde duermes», la app guarda ese punto solo en tu teléfono, para elegir la estación más cercana y calcular el último tramo a pie al volver. No se envía a ningún sitio y se borra al elegir una estación de la lista.</p>
 <p>Cuando pulsas «Empezar viaje», la app sigue usando la ubicación aunque la cierres o bloquees la pantalla, para avisarte de la próxima parada y de cuándo bajarte. Mientras pasa esto, Android muestra un aviso fijo «Viaje en curso». Se para al pulsar «Terminar» o al acabar el viaje. Sin un viaje en curso, la app solo usa la ubicación mientras está en pantalla.</p>
 <p>La ubicación se procesa en tu teléfono y no se guarda fuera de él. Hay una sola excepción: cuando vas andando a una estación que está a menos de 4 km, la app envía tu posición y la de la estación al servicio de rutas a pie de FOSSGIS (routing.openstreetmap.de, con datos de OpenStreetMap) para dibujar el camino por las calles y calcular los minutos. Se envían solo esos dos puntos, sin tu nombre ni ningún identificador. El desarrollador no los recibe ni los guarda, y no se comparten con nadie más. FOSSGIS guarda sus registros técnicos según su propia política de privacidad. Puedes retirar el permiso cuando quieras en los ajustes del teléfono; sin él, la app sigue funcionando, pero sin el modo viaje con GPS.</p>
 

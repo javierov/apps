@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · Viajes por Catalunya (Day trips in Catalunya)</title>
+<meta name="description" content="Privacy policy of the app Viajes por Catalunya (Day trips in Catalunya), by Lápiz Eléctrico.">
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; max-width: 720px; margin: 0 auto; padding: 24px 18px 56px; color: #1d2733; background: #fbfaf6; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 4px; color: #0e62a8; }
+  h2 { font-size: 1.15rem; margin: 30px 0 6px; color: #0e62a8; }
+  p, li { font-size: 1rem; }
+  ul { padding-left: 1.2rem; }
+  .fecha { color: #5b6773; font-size: .92rem; margin-bottom: 20px; }
+  nav { display: flex; gap: 18px; margin: 0 0 22px; font-size: .95rem; }
+  nav a { color: inherit; padding: 6px 0; } nav [aria-current] { font-weight: 700; text-decoration: none; }
+  table { border-collapse: collapse; width: 100%; font-size: .94rem; }
+  th, td { border-bottom: 1px solid #d9dde2; text-align: left; padding: 8px 6px; vertical-align: top; }
+  th { color: #0e62a8; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e6ebf0; background: #131a21; }
+    h1, h2, th { color: #6cc0f5; }
+    th, td { border-color: #33404c; }
+    .fecha { color: #9aa7b3; }
+  }
+</style>
+</head>
+<body>
+<nav aria-label="Idioma · Language"><a href="/privacidad-viajes-por-catalunya/" lang="es" hreflang="es">Castellano</a><a href="/privacidad-viajes-por-catalunya/ca/" lang="ca" hreflang="ca">Català</a><a href="/privacidad-viajes-por-catalunya/en/" lang="en" hreflang="en" aria-current="page">English</a></nav>
+<h1>Privacy policy</h1>
+<p><strong>Viajes por Catalunya</strong> (in English, Day trips in Catalunya) · Android app by Lápiz Eléctrico</p>
+<p class="fecha">Last updated: 26 December 2026</p>
+
+<p>Viajes por Catalunya is a guide to day trips by train around Catalonia. This page explains what information the app uses and what happens to it. In short: the app has no accounts, shows no ads and collects no personal data. It only counts, anonymously, which screens and buttons are used, and you can turn that off.</p>
+
+<h2>Who is responsible</h2>
+<p>Lápiz Eléctrico. If you have any questions about this policy, write to <a href="mailto:viajesdisenadosamano@gmail.com">viajesdisenadosamano@gmail.com</a>.</p>
+
+<h2>Your location</h2>
+<p>If you allow it, the app uses your phone's location (GPS) to show where you are, find your nearest station and tell you when your stop is coming up.</p>
+<p>If you tap “I'm there now” under “Where you're staying”, the app saves that point on your phone only, to choose the nearest station and work out the last stretch on foot on your way back. It is not sent anywhere, and it is deleted when you choose a station from the list.</p>
+<p>When you tap “Start trip”, the app keeps using your location even if you close it or lock the screen, so it can tell you about the next stop and when to get off. While this is happening, Android shows a permanent “Trip in progress” notification. It stops when you tap “Finish” or when the trip ends. Without a trip in progress, the app only uses your location while it is on screen.</p>
+<p>Your location is processed on your phone and is not stored outside it. There is one exception: when you are walking to a station less than 4 km away, the app sends your position and the station's position to the FOSSGIS walking-route service (routing.openstreetmap.de, using OpenStreetMap data) to draw the way along the streets and work out the minutes. Only those two points are sent, without your name or any identifier. The developer does not receive or store them, and they are not shared with anyone else. FOSSGIS keeps its technical logs under its own privacy policy. You can withdraw the permission at any time in your phone's settings; without it the app still works, but without the GPS trip mode.</p>
+
+<h2>Notifications</h2>
+<p>If you allow it, the app shows notifications on your phone during a trip (next stop, time to head back) and can read them aloud. They are created by the phone itself and do not go through any server.</p>
+
+<h2>What is stored on your phone</h2>
+<p>The app stores on your phone your preferences (for example, the language, the voice and the towns you mark as visited), your trip in progress, the station you leave from, the travel passes or cards you have and where you are staying, so nothing is lost if you close the app. This data does not leave the device. It is deleted when you uninstall the app or clear its data in your phone's settings.</p>
+
+<h2>External services the app uses</h2>
+<p>To work, the app requests information from these services. As with any internet connection, each service can see the IP address your phone connects from. The app does not send them your name or any identifier of yours, and only the walking-route service receives your location (see “Your location”).</p>
+<table>
+  <tr><th>Service</th><th>What for</th><th>What it receives</th></tr>
+  <tr><td>Rodalies timetables (through our own service on Cloudflare Workers and, as a backup, our own Google Apps Script)</td><td>Real-time trains, delays and engineering-work notices</td><td>Codes of the departure and arrival stations, date and time of the request</td></tr>
+  <tr><td>Open-Meteo</td><td>Weather forecast for each town</td><td>Fixed coordinates of the towns in the app and of the departure station you choose (to know whether it is raining there), not your position</td></tr>
+  <tr><td>Cloudflare (our own hosting)</td><td>Downloading the cover videos (day, night and rain), only once and only over Wi-Fi</td><td>Request for the video files</td></tr>
+  <tr><td>OpenFreeMap</td><td>Street map</td><td>The map areas shown</td></tr>
+  <tr><td>GoatCounter (anonymous statistics)</td><td>Knowing which screens and buttons are used, to improve the app</td><td>One event per tap (for example “opened town X”), the screen size and the approximate country or region inferred from the connection. No name, no account, no cookies, no phone identifier and no location</td></tr>
+  <tr><td>FOSSGIS (walking routes, routing.openstreetmap.de)</td><td>Drawing the walk to the station and working out the minutes</td><td>Your position and the station's, only while you are walking to a station less than 4 km away</td></tr>
+  <tr><td>GitHub</td><td>Checking whether there is a new version of the app and updating festivals, markets and events without releasing a new version</td><td>Request for two public files of the app</td></tr>
+  <tr><td>Google Play</td><td>Notifying you of updates and, sometimes, asking you for a review at the end of a trip (Google decides whether to show the window)</td><td>What Google Play already handles as a store; the app does not send it any of your data</td></tr>
+  <tr><td>Google Apps Script (survey)</td><td>Receiving your survey answers, only if you send them</td><td>Your answers, the town of the trip and the app version</td></tr>
+</table>
+<p>These services have their own privacy policies.</p>
+<p>Weather data: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a>, under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Map: © <a href="https://openfreemap.org/" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openmaptiles.org/" rel="noopener">OpenMapTiles</a>, data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>.</p>
+
+<h2>Ads, accounts and analytics</h2>
+<p>The app shows no ads and does not ask you to register. It includes an anonymous counter (GoatCounter) that records which screens and buttons are used, without cookies, without a phone identifier, without your location and without data that identifies you. You can turn it off at any time in “Help &amp; sources” (the “Anonymous statistics” switch). The app does not use Android's advertising ID.</p>
+
+<h2>Links and optional survey</h2>
+<p>The app includes links to tourism and transport websites. When you open a link you leave the app and that website's policy applies.</p>
+<p>At the end of a trip, the app may show an optional “How was your trip?” button with a short survey of 5 questions, inside the app itself. Answering is voluntary and it does not ask for your name. If you send it, the developer receives your answers, the town you went to and the app version, and keeps them in a private Google spreadsheet. They are used only to improve the app and are not published. Please do not write anything in the text fields that you do not want to share. If there is no connection, the answers wait on your phone until there is.</p>
+
+<h2>Minors</h2>
+<p>The app is not aimed at people under 18 and does not knowingly collect data from them.</p>
+
+<h2>Your rights</h2>
+<p>As the app does not collect personal data on servers of its own, we have no data of yours to look up, correct or delete. If you have sent the survey or emailed us and want us to delete your answer or your message, write to <a href="mailto:viajesdisenadosamano@gmail.com">viajesdisenadosamano@gmail.com</a>.</p>
+
+<h2>Changes to this policy</h2>
+<p>If the app changes in a way that affects your data, we will update this page and the date above.</p>
+</body>
+</html>
