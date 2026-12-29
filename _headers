@@ -3,3 +3,6 @@
   Cache-Control: no-cache
 /img/*
   Cache-Control: public, max-age=86400
+/p1/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=604800
