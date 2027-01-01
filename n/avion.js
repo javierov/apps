@@ -1,8 +1,8 @@
 // Avión con «Desarrollado por Javier Ovalle». Sale 1 de cada 5 veces que se abre la app, una sola pasada, con la luz y el tiempo de la portada.
-// n/avion/<momento>.mp4: 340 fotogramas a 30 por segundo; arriba el color ya multiplicado, abajo la opacidad. Se hizo con la cámara del clip A, así que arranca en su fotograma 0 y avanza con él.
+// n/avion/<momento>.mp4: 374 fotogramas a 30 por segundo; arriba el color ya multiplicado, abajo la opacidad. Se hizo con la cámara del clip A, así que arranca en su fotograma 220 y avanza con él.
 // Para verlo siempre: ?avion
 window.Avion = (() => {
-const LARGO = 340, lee = (s, k) => { try { return s.getItem(k); } catch { } }, pon = (s, k, v) => { try { s.setItem(k, v); } catch { } };
+const LARGO = 374, INICIO = 220, lee = (s, k) => { try { return s.getItem(k); } catch { } }, pon = (s, k, v) => { try { s.setItem(k, v); } catch { } };
 // de cada cinco aperturas le toca a una, al azar (la primera de todas, nunca). Recargar no cuenta como abrir
 function toca() {
   if (new URLSearchParams(location.search).has('avion')) return true; if (lee(sessionStorage, 'vc-avion-ya')) return false; pon(sessionStorage, 'vc-avion-ya', '1');
@@ -15,7 +15,8 @@ function lienzo() {
   const pr = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'], [gl.FRAGMENT_SHADER, 'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){float y=clamp(u.y,.003,.997)*.5;vec3 c=max(texture2D(t,vec2(u.x,y)).rgb-.014,0.)*1.0142;float a=max(texture2D(t,vec2(u.x,y+.5)).g-.014,0.)*1.0142;gl_FragColor=vec4(c,max(a,max(c.r,max(c.g,c.b))));}']]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(pr, h); }
   gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false; gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const p = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
   tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-  document.getElementById('escena').append(lz); return true;
+  const e = document.getElementById('escena'), ba = document.getElementById('pista').getBoundingClientRect().bottom + 3 - (e.getBoundingClientRect().top + e.offsetHeight * 428 / 1280); // en pantallas bajas rozaba «Toca el tren»: baja lo justo, sin llegar a los cables
+  if (ba > 0) lz.style.marginTop = Math.min(ba, e.offsetHeight * .03) + 'px'; e.append(lz); return true;
 }
 function suelta() { if (!vuelo) return; vuelo.P?.vacia(); try { vuelo.P?.d.close(); } catch { } vuelo = null; gl?.getExtension('WEBGL_lose_context')?.loseContext(); lz?.remove(); lz = gl = null; }
 return {
@@ -23,7 +24,8 @@ return {
   // tren.js llama aquí con cada fotograma de la portada que pasa, se pinte o no
   paso(m, pinta, abre, Pista) {
     if (espera) {
-      if (m.c !== 'A' || m.i !== 0) return; if (espera === true) { espera = 'baja'; abre('avion', `n/avion/${Luz.base}.mp4`).then(() => espera = 'listo').catch(() => espera = false); return; } // primera vuelta: se pide el vídeo y el título termina de armarse
+      if (espera === true) { espera = 'baja'; abre('avion', `n/avion/${Luz.base}.mp4`).then(() => espera = 'listo').catch(() => espera = false); return; }
+      if (m.c !== 'A' || m.i !== INICIO) return; // casi a los 4 s de abrir: el título ya se ha armado
       const c = document.getElementById('updBox'); if (espera !== 'listo' || (c && !c.hidden)) return; // con el aviso de versión nueva en el cielo, espera
       espera = false; try { if (!lienzo()) return suelta(); vuelo = { n: -1, k: -1, sig: 0, P: new Pista(suelta) }; } catch { vuelo = vuelo || {}; return suelta(); }
     }
