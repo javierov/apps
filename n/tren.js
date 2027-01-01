@@ -70,7 +70,7 @@ function decir(c, i) {
   const p = (c === 'C' && (toque || sig.c === 'D')) || (c === 'D' && i < 3 * FPS) ? 'Cerrando puertas' : toque || (c === 'A' && sig.c[0] === 'B') ? VISTO : c === 'A' ? 'Toca el tren para que pare' : c[0] === 'B' ? VISTO : c === 'C' ? 'Toca el tren para que siga' : i < 11 * FPS ? 'Ahora viene otro' : ''; if (p && pista.dataset.p !== p) { pista.dataset.p = p; pista.textContent = p; if (p !== 'Toca el tren para que pare') late(); } pista.classList.toggle('no', !p);
   if (t !== avisado) { estado.textContent = avisado = t; escena.setAttribute('aria-label', t); }
 }
-let t0 = 0, dados = 0, raf = 0, ver = { c: '', i: -1 }, fallos = 0;
+let t0 = 0, dados = 0, falta = 0, raf = 0, ver = { c: '', i: -1 }, fallos = 0;
 function cuadro(t) {
   raf = requestAnimationFrame(cuadro);
   const alto = P.cola.length ? 8 : 10; while (P.llena < alto && avanza());
@@ -79,10 +79,11 @@ function cuadro(t) {
   if (!P.cola.length) { t0 = t - dados * 1000 / FPS; return; } // si la red o el móvil se atrasan, espera: nunca salta
   while (t - t0 > (dados + 1.6) * 1000 / FPS && P.cola.length > 2 && P.cola[0].m.mz === null && P.cola[1].m.mz === null) { const q = P.cola.shift(); q.f.close(); dados++; window.Avion?.paso(q.m, false, pide, Pista); } // si el móvil se retrasa, recupera el paso
   if (t - t0 > (dados + 12) * 1000 / FPS) t0 = t - dados * 1000 / FPS;
+  if (P.cola[0].m.mz !== null && !Q.cola.length && Q.pend && ++falta < 15) { t0 = t - dados * 1000 / FPS; return; } falta = 0; // sin su pareja, el fundido daría un parpadeo
   const { f, m } = P.cola.shift(); dados++; g.globalAlpha = 1; g.drawImage(f, 0, 0, 720, 1280); f.close(); if (!dentro) window.Avion?.paso(m, true, pide, Pista);
   if (despide.length) { g.globalAlpha = 1 - ++fk / 13; g.drawImage(despide[0], 0, 0, 720, 1280); g.globalAlpha = 1; if (despide.length > 1) despide.shift().close(); if (fk >= 12) limpiaDespide(); }
-  if (m.mz !== null) { while (Q.cola.length && Q.cola[0].m.tira) Q.cola.shift().f.close(); if (Q.cola.length) { const q = Q.cola.shift(); g.globalAlpha = 1 - (m.mz + 1) / (FUNDE + 1); g.drawImage(q.f, 0, 0, 720, 1280); q.f.close(); g.globalAlpha = 1; } }
-  else if (Q.cola.length) Q.vacia();
+  if (m.mz !== null) { while (Q.cola.length && (Q.cola[0].m.tira || Q.cola[0].m.mz < m.mz)) Q.cola.shift().f.close(); if (Q.cola.length) { const q = Q.cola.shift(); g.globalAlpha = 1 - (m.mz + 1) / (FUNDE + 1); g.drawImage(q.f, 0, 0, 720, 1280); q.f.close(); g.globalAlpha = 1; } }
+  else if (Q.cola.length && ![...P.cola.map(q => q.m), ...P.meta.values()].some(x => x.mz !== null)) Q.vacia(); // los del fundido llegan antes de que toque pintarlos: no se tiran
   if (m.c === 'C' && ver.c !== 'C') paradoEn = performance.now(); ver = m; if (m.c === 'M' || (m.c[0] === 'E' && m.i >= 78)) abre();  decir(m.c, m.i);
   if (lienzo.hidden) { lienzo.hidden = false; fija.style.opacity = 0; }
 }
