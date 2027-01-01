@@ -53,6 +53,7 @@ let dentro = false, P, Q, toque = false, espera = 0, paradoEn = 0, sig = { c: 'A
 const LARGO = { A: VUELTA, B: 11 * FPS, B1: ENLACE, B2: ENLACE, B3: ENLACE, C: VUELTA, D: 13 * FPS, E1: 2.5 * FPS, E2: 2.5 * FPS, M: VUELTA };
 function salida() { // ¿el siguiente fotograma es un punto de encaje y hay un toque esperando?
   const { c, i } = sig; if (!toque || i % FPS) return;
+  if (c === 'C' && clips.D) { toque = false; funde = i ? { k: 0, i } : null; sig = { c: 'D', i: 0 }; return; } // le han dicho que siga
   if (c === 'A' && clips.B) { const k = i / FPS % 4, n = k ? 'B' + k : 'B'; if (!clips[n]) return; toque = false; sig = { c: n, i: 0 }; }
 }
 function avanza() { // programa un fotograma más
@@ -65,8 +66,8 @@ function avanza() { // programa un fotograma más
 const VISTO = 'Parando en la próxima estación', late = () => calmado.matches || pista.animate([{ scale: .86, opacity: .3 }, { scale: 1.1, opacity: 1, offset: .55 }, { scale: 1, opacity: 1 }], { duration: 420, easing: 'ease-out' }); // el texto contesta al momento
 function decir(c, i) {
   if (c[0] === 'E' || c === 'M') return;
-  const t = c === 'A' ? 'El tren va junto al mar. Tócalo para que pare.' : c[0] === 'B' ? 'El tren llega a Badalona.' : c === 'C' ? 'Puertas abiertas. Toca el tren para subir y entrar.' : i > 9.6 * FPS ? 'Viene otro tren.' : 'El tren cierra puertas y sale.';
-  const p = toque || (c === 'A' && sig.c[0] === 'B') ? VISTO : c === 'A' ? 'Toca el tren' : c[0] === 'B' ? VISTO : c === 'C' ? 'Toca el tren y súbete' : i < 11 * FPS ? 'Ahora viene otro' : ''; if (p && pista.dataset.p !== p) { pista.dataset.p = p; pista.textContent = p; if (p !== 'Toca el tren') late(); } pista.classList.toggle('no', !p);
+  const t = c === 'A' ? 'El tren va junto al mar. Tócalo para que pare.' : c[0] === 'B' ? 'El tren llega a Badalona.' : c === 'C' ? 'Puertas abiertas. Tócalo para que siga.' : i > 9.6 * FPS ? 'Viene otro tren.' : 'El tren cierra puertas y sale.';
+  const p = (c === 'C' && (toque || sig.c === 'D')) || (c === 'D' && i < 3 * FPS) ? 'Cerrando puertas' : toque || (c === 'A' && sig.c[0] === 'B') ? VISTO : c === 'A' ? 'Toca el tren para que pare' : c[0] === 'B' ? VISTO : c === 'C' ? 'Toca el tren para que siga' : i < 11 * FPS ? 'Ahora viene otro' : ''; if (p && pista.dataset.p !== p) { pista.dataset.p = p; pista.textContent = p; if (p !== 'Toca el tren para que pare') late(); } pista.classList.toggle('no', !p);
   if (t !== avisado) { estado.textContent = avisado = t; escena.setAttribute('aria-label', t); }
 }
 let t0 = 0, dados = 0, raf = 0, ver = { c: '', i: -1 }, fallos = 0;
@@ -103,8 +104,11 @@ function tocar(e) {
   const ya = performance.now(); if (ya - ultimo < 900) return; // un golpe doble es un solo toque
   const r = escena.getBoundingClientRect(), o = document.createElement('span'); o.className = 'onda';
   o.style.left = (e.clientX || e.clientY ? e.clientX - r.left : r.width * .42) + 'px'; o.style.top = (e.clientX || e.clientY ? e.clientY - r.top : r.height * .7) + 'px'; escena.append(o); setTimeout(() => o.remove(), 650);
-  if (quieto) { if (dentro) return; ultimo = ya; if (enEst) return pasar(true); enEst = true; fija.src = Luz.url('estacion.jpg'); decir('C', 0); return; }
-  if (!dentro && P && ver.c === 'C') { if (ya - paradoEn > 700) { ultimo = ya; pasar(true); } return; } // parado: el pasajero eres tú
+  if (quieto) { if (dentro) return; ultimo = ya; enEst = !enEst; fija.src = Luz.url(enEst ? 'estacion.jpg' : 'costa.jpg'); decir(enEst ? 'C' : 'A', 0); return; }
+  if (!dentro && P && ver.c === 'C') { // parado: cierra puertas y sigue. Al mapa solo se entra con «Entrar»
+    if (toque || sig.c === 'D') return void late(); if (ya - paradoEn < 700 || sig.c !== 'C' || !clips.D) return;
+    ultimo = ya; const p = P.recorta(); if (p) { sig = p; funde = null; } toque = true; decir(ver.c, ver.i); return;
+  }
   if (!dentro && P && (toque || ver.c[0] === 'B')) return void late(); // ya va a parar: lo repite
   if (dentro || toque || !P || !atiende()) return;
   ultimo = ya; const p = sig.c === 'A' && sig.i > 0 && P.recorta(); if (p) sig = p;
